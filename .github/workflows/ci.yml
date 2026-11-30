@@ -131,6 +131,24 @@ jobs:
         shell: msys2 {0}
         run: ctest --test-dir build -L unit --output-on-failure
 
+  esp-idf:
+    # inkstand as an ESP-IDF component (cmake/esp-idf.cmake), with the inkwell and inkcell it pins
+    # beside it, built for the ESP32-S3 inside Espressif's own image: a 32-bit long, newlib, and
+    # GCC's -Werror=all, none of which the host jobs have.
+    name: ESP-IDF (esp32s3)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build tests/esp-idf
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.5
+          target: esp32s3
+          path: tests/esp-idf
+
   format:
     name: clang-format
     runs-on: ubuntu-latest

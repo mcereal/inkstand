@@ -82,6 +82,12 @@ needs `-DPython3_EXECUTABLE=...` naming such a Python if the one on `PATH` does 
 
 Sanitizers: `cmake -S . -B build -DINKSTAND_ENABLE_ASAN=ON -DINKSTAND_ENABLE_UBSAN=ON`.
 
+**On a microcontroller (ESP-IDF).** Under ESP-IDF's build, `CMakeLists.txt` is a component
+(`cmake/esp-idf.cmake`) holding both halves. Put inkstand under a project's `components/` beside
+inkwell and inkcell, which are components the same way, and `REQUIRES inkstand`. The control
+socket refuses there, as on Windows: ESP-IDF has no Unix sockets. `tests/esp-idf/` exercises the
+half that needs no panel on an ESP32-S3. CI builds it, and flashed to a board it prints its checks.
+
 ## Using it
 
 Vendor it as a submodule and `add_subdirectory()` it - **after** your own inkwell and inkcell,

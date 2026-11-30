@@ -7,6 +7,7 @@
 #include "inkwell/base/record_file.h"
 
 #include <errno.h>
+#include <inttypes.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -157,7 +158,7 @@ int inkstand_key_vwrite_row(FILE *file, const struct inkstand_key_table *table, 
     if (rc != 0) {
         return rc;
     }
-    fprintf(file, "[%u]=", index);
+    fprintf(file, "[%" PRIu32 "]=", index);
     vfprintf(file, fmt, args);
     return write_end(file);
 }
@@ -168,7 +169,7 @@ int inkstand_key_vwrite_slot(FILE *file, const struct inkstand_key_table *table,
     if (rc != 0) {
         return rc;
     }
-    fprintf(file, "[%u.%u]=", index, slot);
+    fprintf(file, "[%" PRIu32 ".%" PRIu32 "]=", index, slot);
     vfprintf(file, fmt, args);
     return write_end(file);
 }
@@ -190,7 +191,7 @@ int inkstand_key_write_row_text(FILE *file, const struct inkstand_key_table *tab
     if (rc != 0) {
         return rc;
     }
-    fprintf(file, "[%u]=", index);
+    fprintf(file, "[%" PRIu32 "]=", index);
     inkwell_record_write_escaped(file, text);
     return write_end(file);
 }
@@ -201,7 +202,7 @@ int inkstand_key_write_slot_text(FILE *file, const struct inkstand_key_table *ta
     if (rc != 0) {
         return rc;
     }
-    fprintf(file, "[%u.%u]=", index, slot);
+    fprintf(file, "[%" PRIu32 ".%" PRIu32 "]=", index, slot);
     inkwell_record_write_escaped(file, text);
     return write_end(file);
 }
